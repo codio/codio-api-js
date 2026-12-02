@@ -32,7 +32,7 @@
     "querystring": "^0.2.1",
     "recursive-copy": "^2.0.14",
     "simple-zstd": "^2.1.0",
-    "tar": "^7.5.23",
+    "tar": "^8.0.2",
     "ts-node": "^10.9.2",
     "uuid": "^14.0.3",
     "yaml": "^2.9.1"

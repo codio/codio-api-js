@@ -47,6 +47,7 @@ export type TimeExtension = {
 export type AssignmentSettings = {
   enableResetAssignmentByStudent?: boolean
   disableDownloadByStudent?: boolean
+  disablePasting?: boolean
   visibilityOnDisabled?: string, // "READ_ONLY", "NO_ACCESS",
   visibilityOnCompleted?: string, // "READ_ONLY_RESUBMIT", "READ_ONLY", "NO_ACCESS",
   startTime?: Date | null,
@@ -76,6 +77,7 @@ export type AssignmentSettings = {
 type AssignmentSettingsRaw = {
   enableResetAssignmentByStudent?: boolean
   disableDownloadByStudent?: boolean
+  disablePasting?: boolean
   visibilityOnDisabled?: string, // "READ_ONLY", "NO_ACCESS",
   visibilityOnCompleted?: string, // "READ_ONLY_RESUBMIT", "READ_ONLY", "NO_ACCESS",
   startTime?: string,
@@ -323,6 +325,7 @@ function fromRawSettings(res: AssignmentSettingsRaw): AssignmentSettings {
   return {
     enableResetAssignmentByStudent: res.enableResetAssignmentByStudent,
     disableDownloadByStudent: res.disableDownloadByStudent,
+    disablePasting: res.disablePasting,
     visibilityOnDisabled: res.visibilityOnDisabled,
     visibilityOnCompleted: res.visibilityOnCompleted,
     startTime: convertDateToLocal(res.startTime),
@@ -377,6 +380,9 @@ function toRawSettings(settings: AssignmentSettings): AssignmentSettingsRaw {
   }
   if (settings.disableDownloadByStudent !== undefined) {
     res.disableDownloadByStudent = settings.disableDownloadByStudent
+  }
+  if (settings.disablePasting !== undefined) {
+    res.disablePasting = settings.disablePasting
   }
   if (settings.visibilityOnDisabled !== undefined) {
     res.visibilityOnDisabled = settings.visibilityOnDisabled

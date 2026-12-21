@@ -127,14 +127,14 @@ function fixGuidance(source: any) {
 
 function getContentForComplexAssessment(taskId: string, content: string): string {
 
-   const pattern = new RegExp('{.+\\|assessment}\\(' + taskId + '\\)\\n?', 'gm')
+   const pattern = new RegExp('{.+\\|assessment(?:-hidden)?}\\(' + taskId + '\\)\\n?', 'gm')
    const result = content.replace(pattern, FROM_LIBRARY_DUMMY + '\n')
-   return result.replace(/{.+\|assessment}\(.+-[0-9]+\)\n?/gm, '')
+   return result.replace(/{.+\|assessment(?:-hidden)?}\(.+-[0-9]+\)\n?/gm, '')
 }
 
 function getButtonTextForComplexAssessment(taskId: string, type: string, content: string): string | undefined {
   const pattern = new RegExp(
-    '{(.+?)\\|assessment}\\(' + taskId + '\\)\\n?',
+    '{(.+?)\\|assessment(?:-hidden)?}\\(' + taskId + '\\)\\n?',
     'gm'
   )
   const match = pattern.exec(content)

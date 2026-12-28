@@ -602,6 +602,7 @@ returns `AssignmentSettings` - Settings, missed properties won't be updated
 ```
   enableResetAssignmentByStudent?: boolean
   disableDownloadByStudent?: boolean
+  disablePasting?: boolean
   visibilityOnDisabled?: string, // "READ_ONLY", "NO_ACCESS",
   visibilityOnCompleted?: string, // "READ_ONLY_RESUBMIT", "READ_ONLY", "NO_ACCESS",
   startTime?: Date | null,
